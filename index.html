@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>riyuu buhari dekhna paan xitaii</title>
+    <style>
+        body {
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(135deg, #ff9a9e, #fecfef, #ffecd2);
+            color: #333;
+            margin: 0;
+            padding: 0;
+            overflow-x: hidden;
+            position: relative;
+        }
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            text-align: center;
+        }
+        h1, h2 {
+            color: #d63384;
+        }
+        .page {
+            display: none;
+            min-height: 100vh;
+            padding: 50px 20px;
+        }
+        .page.active {
+            display: block;
+        }
+        .falling {
+            position: absolute;
+            top: -50px;
+            animation: fall 5s linear infinite;
+            font-size: 2em;
+        }
+        .rose {
+            color: #ff0000;
+        }
+        .heart {
+            color: #ff69b4;
+        }
+        @keyframes fall {
+            to {
+                transform: translateY(100vh);
+            }
+        }
+        button {
+            background: #d63384;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            font-size: 1.2em;
+            cursor: pointer;
+            border-radius: 5px;
+            margin-top: 20px;
+        }
+        button:hover {
+            background: #b02a6a;
+        }
+        .message {
+            display: none;
+            background: rgba(255, 255, 255, 0.9);
+            padding: 20px;
+            border-radius: 10px;
+            margin-top: 20px;
+            font-style: italic;
+        }
+        nav {
+            position: fixed;
+            top: 10px;
+            right: 10px;
+        }
+        nav button {
+            margin: 5px;
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <button onclick="showPage(1)">Page 1</button>
+        <button onclick="showPage(2)">Page 2</button>
+        <button onclick="showPage(3)">Page 3</button>
+        <button onclick="showPage(4)">Page 4</button>
+    </nav>
+
+    <div id="falling-elements"></div>
+
+    <div class="page active" id="page1">
+        <div class="container">
+            <h1>Happy Birthday, Little Sister!</h1>
+            <p>Wishing you a day filled with joy, laughter, and all your favorite things. You are the brightest star in my life!</p>
+        </div>
+    </div>
+
+    <div class="page" id="page2">
+        <div class="container">
+            <h2>Another Year of Adventures!</h2>
+            <p>May this year bring you endless happiness, new friends, and unforgettable memories. You deserve the world!</p>
+        </div>
+    </div>
+
+    <div class="page" id="page3">
+        <div class="container">
+            <h2>Cheers to You!</h2>
+            <p>Here's to growing up, chasing dreams, and being the amazing person you are. Happy Birthday once again!</p>
+        </div>
+    </div>
+
+    <div class="page" id="page4">
+        <div class="container">
+            <h2>Final Wishes</h2>
+            <p>Before we end, here's a small piece of advice from your big sibling.</p>
+            <button onclick="showMessage()">Small advice from me</button>
+            <div class="message" id="adviceMessage">
+                bunu mani rlnt ma thiye for 6month vai lai ni tha xaina tyo kura paxi usley malai xoderw gayo ani maile ni rlnt ma kahilai basdaina vaneko thiye tara mani rlnt ma xu vai lai paxi vanni ho
+                mero ni euta sathi thiyo breakup vako bela aathiyo uhh lastai sahi thiyo tara malai feelings nai thiyena paxi paxi 1y biteyo ani malai try garam na aaru le maya garda kasto hunxa maan dekhi vanera try garey ani now i am the most happiest person for her and he is the reason i am free and more chill RN..
+                Mani dipressed vathiye esso k garam aba vandai.. ani paxi tnly malai hopes diye 1y samma ani maile ni hunxa vaney i am happy with himm ekdamai....
+                Sooo plssss maile mero experience le vandai xu chance deu best decision hunxa timro life ko haii bunuuuu Lots of love hai mero tarfa bata and once again happy birthday.... Vaiii lai navaney mero rlnt xa vanera
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function showPage(pageNum) {
+            document.querySelectorAll('.page').forEach(page => page.classList.remove('active'));
+            document.getElementById('page' + pageNum).classList.add('active');
+        }
+
+        function showMessage() {
+            document.getElementById('adviceMessage').style.display = 'block';
+        }
+
+        // Generate falling roses and hearts
+        function createFallingElement(type) {
+            const element = document.createElement('div');
+            element.classList.add('falling');
+            if (type === 'rose') {
+                element.classList.add('rose');
+                element.textContent = '🌹';
+            } else {
+                element.classList.add('heart');
+                element.textContent = '❤️';
+            }
+            element.style.left = Math.random() * 100 + 'vw';
+            element.style.animationDelay = Math.random() * 5 + 's';
+            document.getElementById('falling-elements').appendChild(element);
+            setTimeout(() => element.remove(), 5000);
+        }
+
+        setInterval(() => {
+            createFallingElement('rose');
+            createFallingElement('heart');
+        }, 1000);
+    </script>
+</body>
+</html>
